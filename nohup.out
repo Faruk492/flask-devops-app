@@ -1,0 +1,67 @@
+ * Serving Flask app 'app'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.232.145:5000
+[33mPress CTRL+C to quit[0m
+192.168.232.1 - - [20/Aug/2025 16:27:51] "GET / HTTP/1.1" 200 -
+192.168.232.1 - - [20/Aug/2025 16:27:52] "GET / HTTP/1.1" 200 -
+192.168.232.1 - - [20/Aug/2025 16:28:00] "GET / HTTP/1.1" 200 -
+[2025-08-20 16:30:13 +0600] [46962] [INFO] Starting gunicorn 23.0.0
+[2025-08-20 16:30:13 +0600] [46962] [INFO] Listening at: http://0.0.0.0:5001 (46962)
+[2025-08-20 16:30:13 +0600] [46962] [INFO] Using worker: sync
+[2025-08-20 16:30:13 +0600] [46963] [INFO] Booting worker with pid: 46963
+[2025-08-20 16:30:13 +0600] [46964] [INFO] Booting worker with pid: 46964
+[2025-08-20 16:30:13 +0600] [46965] [INFO] Booting worker with pid: 46965
+[2025-08-20 16:30:13 +0600] [46966] [INFO] Booting worker with pid: 46966
+192.168.232.1 - - [20/Aug/2025 16:31:39] "GET / HTTP/1.1" 200 -
+[2025-08-20 16:32:06 +0600] [46962] [CRITICAL] WORKER TIMEOUT (pid:46965)
+[2025-08-20 16:32:06 +0600] [46962] [CRITICAL] WORKER TIMEOUT (pid:46966)
+[2025-08-20 16:32:06 +0600] [46966] [ERROR] Error handling request (no URI read)
+Traceback (most recent call last):
+  File "/root/flask-devops-app/venv/lib64/python3.9/site-packages/gunicorn/workers/sync.py", line 133, in handle
+    req = next(parser)
+  File "/root/flask-devops-app/venv/lib64/python3.9/site-packages/gunicorn/http/parser.py", line 41, in __next__
+    self.mesg = self.mesg_class(self.cfg, self.unreader, self.source_addr, self.req_count)
+  File "/root/flask-devops-app/venv/lib64/python3.9/site-packages/gunicorn/http/message.py", line 259, in __init__
+    super().__init__(cfg, unreader, peer_addr)
+  File "/root/flask-devops-app/venv/lib64/python3.9/site-packages/gunicorn/http/message.py", line 60, in __init__
+    unused = self.parse(self.unreader)
+  File "/root/flask-devops-app/venv/lib64/python3.9/site-packages/gunicorn/http/message.py", line 271, in parse
+    self.get_data(unreader, buf, stop=True)
+  File "/root/flask-devops-app/venv/lib64/python3.9/site-packages/gunicorn/http/message.py", line 262, in get_data
+    data = unreader.read()
+  File "/root/flask-devops-app/venv/lib64/python3.9/site-packages/gunicorn/http/unreader.py", line 36, in read
+    d = self.chunk()
+  File "/root/flask-devops-app/venv/lib64/python3.9/site-packages/gunicorn/http/unreader.py", line 63, in chunk
+    return self.sock.recv(self.mxchunk)
+  File "/root/flask-devops-app/venv/lib64/python3.9/site-packages/gunicorn/workers/base.py", line 204, in handle_abort
+    sys.exit(1)
+SystemExit: 1
+[2025-08-20 16:32:06 +0600] [46965] [ERROR] Error handling request (no URI read)
+Traceback (most recent call last):
+  File "/root/flask-devops-app/venv/lib64/python3.9/site-packages/gunicorn/workers/sync.py", line 133, in handle
+    req = next(parser)
+  File "/root/flask-devops-app/venv/lib64/python3.9/site-packages/gunicorn/http/parser.py", line 41, in __next__
+    self.mesg = self.mesg_class(self.cfg, self.unreader, self.source_addr, self.req_count)
+  File "/root/flask-devops-app/venv/lib64/python3.9/site-packages/gunicorn/http/message.py", line 259, in __init__
+    super().__init__(cfg, unreader, peer_addr)
+  File "/root/flask-devops-app/venv/lib64/python3.9/site-packages/gunicorn/http/message.py", line 60, in __init__
+    unused = self.parse(self.unreader)
+  File "/root/flask-devops-app/venv/lib64/python3.9/site-packages/gunicorn/http/message.py", line 271, in parse
+    self.get_data(unreader, buf, stop=True)
+  File "/root/flask-devops-app/venv/lib64/python3.9/site-packages/gunicorn/http/message.py", line 262, in get_data
+    data = unreader.read()
+  File "/root/flask-devops-app/venv/lib64/python3.9/site-packages/gunicorn/http/unreader.py", line 36, in read
+    d = self.chunk()
+  File "/root/flask-devops-app/venv/lib64/python3.9/site-packages/gunicorn/http/unreader.py", line 63, in chunk
+    return self.sock.recv(self.mxchunk)
+  File "/root/flask-devops-app/venv/lib64/python3.9/site-packages/gunicorn/workers/base.py", line 204, in handle_abort
+    sys.exit(1)
+SystemExit: 1
+[2025-08-20 16:32:06 +0600] [46966] [INFO] Worker exiting (pid: 46966)
+[2025-08-20 16:32:06 +0600] [46965] [INFO] Worker exiting (pid: 46965)
+[2025-08-20 16:32:06 +0600] [47644] [INFO] Booting worker with pid: 47644
+[2025-08-20 16:32:06 +0600] [46962] [ERROR] Worker (pid:46965) was sent SIGKILL! Perhaps out of memory?
+[2025-08-20 16:32:06 +0600] [47645] [INFO] Booting worker with pid: 47645
